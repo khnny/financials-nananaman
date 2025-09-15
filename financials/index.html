@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Financial Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-chart-line"></i> Financials</h2>
+            </div>
+            <ul class="nav-menu sidebar-nav">
+                <li class="nav-item">
+                    <a href="#" data-module="dashboard" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="disbursement" class="nav-link">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>Disbursement</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="budget" class="nav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Budget Management</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="collection" class="nav-link">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>Collection</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="ledger" class="nav-link">
+                        <i class="fas fa-book"></i>
+                        <span>General Ledger</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="accounts" class="nav-link">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>Accounts Payable/Receivable</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" data-module="reports" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb">
+                    <span id="breadcrumb">Dashboard</span>
+                </div>
+                <div class="user-info">
+                    <span class="date" id="current-date"></span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Module content will be loaded dynamically -->
+            <div id="main-content">
+                <div class="loading-content">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading Financial Management System...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Payment</h3>
+                <span class="close" onclick="closeModal('payment-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label>Vendor/Recipient</label>
+                        <input type="text" id="payment-vendor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="payment-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Type</label>
+                        <select id="payment-type" required>
+                            <option value="">Select Type</option>
+                            <option value="vendor">Vendor Payment</option>
+                            <option value="employee">Employee Payment</option>
+                            <option value="supplier">Supplier Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="payment-due-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="payment-description" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('payment-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitPayment()">Submit Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="budget-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Budget</h3>
+                <span class="close" onclick="closeModal('budget-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="budget-form">
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select id="budget-department" required>
+                            <option value="">Select Department</option>
+                            <option value="hr">HR Department</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="core-hotel">Core Hotel</option>
+                            <option value="restaurant">Restaurant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Budget Amount</label>
+                        <input type="number" id="budget-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fiscal Year</label>
+                        <input type="number" id="budget-year" value="2024" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="budget-description" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('budget-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitBudget()">Create Budget</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="collection-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Collection</h3>
+                <span class="close" onclick="closeModal('collection-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="collection-form">
+                    <div class="form-group">
+                        <label>Customer/Guest</label>
+                        <input type="text" id="collection-customer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" id="collection-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Source</label>
+                        <select id="collection-source" required>
+                            <option value="">Select Source</option>
+                            <option value="hotel">Hotel Room</option>
+                            <option value="restaurant">Restaurant</option>
+                            <option value="services">Additional Services</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="collection-due-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="collection-description" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('collection-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitCollection()">Create Collection</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="ledger-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manual Ledger Entry</h3>
+                <span class="close" onclick="closeModal('ledger-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="ledger-form">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="ledger-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="ledger-description" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Account</label>
+                        <select id="ledger-account" required>
+                            <option value="">Select Account</option>
+                            <option value="cash">Cash</option>
+                            <option value="accounts-receivable">Accounts Receivable</option>
+                            <option value="accounts-payable">Accounts Payable</option>
+                            <option value="revenue">Revenue</option>
+                            <option value="expenses">Expenses</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Debit Amount</label>
+                        <input type="number" id="ledger-debit" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Credit Amount</label>
+                        <input type="number" id="ledger-credit" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Reference</label>
+                        <input type="text" id="ledger-reference">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('ledger-modal')">Cancel</button>
+                <button class="btn btn-primary" onclick="submitLedgerEntry()">Submit Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Utilities -->
+    <script src="modules/js/utils.js"></script>
+    
+    <!-- Module Loader -->
+    <script src="modules/js/module-loader.js"></script>
+    
+    <!-- Module Scripts -->
+    <script src="modules/js/dashboard.js"></script>
+    <script src="modules/js/disbursement.js"></script>
+    <script src="modules/js/reports.js"></script>
+    
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>

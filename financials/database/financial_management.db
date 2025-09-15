@@ -1,0 +1,67 @@
+/*
+SQLyog Community v13.3.0 (64 bit)
+MySQL - 10.4.32-MariaDB : Database - financial_management
+*********************************************************************
+*/
+
+/*!40101 SET NAMES utf8 */;
+
+/*!40101 SET SQL_MODE=''*/;
+
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/`financial_management` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */;
+
+USE `financial_management`;
+
+/*Data for the table `accounts_payable` */
+
+/*Data for the table `accounts_receivable` */
+
+/*Data for the table `activity_logs` */
+
+insert  into `activity_logs`(`id`,`action`,`details`,`user_id`,`ip_address`,`created_at`) values 
+(1,'user_logout','User admin logged out',1,'::1','2025-09-08 06:33:19'),
+(2,'user_login','User admin logged in',1,'::1','2025-09-08 06:33:39'),
+(3,'user_logout','User admin logged out',1,'::1','2025-09-08 06:41:56'),
+(4,'user_login','User admin logged in',1,'::1','2025-09-08 06:42:12');
+
+/*Data for the table `budgets` */
+
+/*Data for the table `chart_of_accounts` */
+
+insert  into `chart_of_accounts`(`id`,`account_code`,`account_name`,`account_type`,`parent_id`,`is_active`,`created_at`) values 
+(1,'1000','Assets','asset',NULL,1,'2025-09-08 12:30:51'),
+(2,'1100','Current Assets','asset',NULL,1,'2025-09-08 12:30:51'),
+(3,'1110','Cash','asset',NULL,1,'2025-09-08 12:30:51'),
+(4,'1120','Accounts Receivable','asset',NULL,1,'2025-09-08 12:30:51'),
+(5,'1200','Fixed Assets','asset',NULL,1,'2025-09-08 12:30:51'),
+(6,'2000','Liabilities','liability',NULL,1,'2025-09-08 12:30:51'),
+(7,'2100','Current Liabilities','liability',NULL,1,'2025-09-08 12:30:51'),
+(8,'2110','Accounts Payable','liability',NULL,1,'2025-09-08 12:30:51'),
+(9,'3000','Equity','equity',NULL,1,'2025-09-08 12:30:51'),
+(10,'3100','Owner Equity','equity',NULL,1,'2025-09-08 12:30:51'),
+(11,'4000','Revenue','revenue',NULL,1,'2025-09-08 12:30:51'),
+(12,'4100','Sales Revenue','revenue',NULL,1,'2025-09-08 12:30:51'),
+(13,'5000','Expenses','expense',NULL,1,'2025-09-08 12:30:51'),
+(14,'5100','Operating Expenses','expense',NULL,1,'2025-09-08 12:30:51');
+
+/*Data for the table `collections` */
+
+/*Data for the table `disbursements` */
+
+/*Data for the table `journal_entries` */
+
+/*Data for the table `journal_entry_lines` */
+
+/*Data for the table `users` */
+
+insert  into `users`(`id`,`username`,`email`,`password_hash`,`first_name`,`last_name`,`role`,`is_active`,`created_at`,`updated_at`) values 
+(1,'admin','admin@financials.com','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','Admin','User','admin',1,'2025-09-08 12:30:51','2025-09-08 12:30:51');
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
